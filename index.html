@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>UBS Mobile Banking</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UBS">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.ubs.com/etc.clientlibs/ubs/fit/design/resources/img/favicons/apple-touch-icon-180x180.20260313.png">
+<link rel="icon" href="https://www.ubs.com/etc.clientlibs/ubs/fit/design/resources/img/favicons/icon-192x192.20260313.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+:root{--red:#E60000;--card:#f7f7f7;--line:#e8e8e8;--grey:#8a8a8a;--green:#0f8a4a;--pink:#fdecec}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{background:#fff;color:#000;font-family:-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;display:flex;justify-content:center;height:100%;overflow:hidden}
+.app{width:100%;max-width:430px;height:100vh;height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);background:#fff;overflow:hidden;position:relative}
+@media(min-width:600px){body{background:#ededed;padding:22px 0;align-items:flex-start}.app{height:calc(100dvh - 44px);border:1px solid #e2e2e2;border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.16)}}
+#screen{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#screen.in{animation:fade .18s ease}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+#screen.hid .blur{filter:blur(5px)}
+#nav{flex:none}
+#nav.hide{display:none}
+.logo{display:inline-flex;align-items:center;flex:none}
+.logo img{display:block;width:auto;height:100%}
+.logo .fb{display:none;align-items:center;gap:.16em;height:100%}
+.logo .fb svg{height:100%;width:auto;display:block}
+.word{font-family:'Times New Roman',Times,serif;color:var(--red);letter-spacing:-.045em;line-height:1}
+.splash{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.splash .mb{position:absolute;bottom:calc(52px + env(safe-area-inset-bottom));font-size:23px;font-weight:300;letter-spacing:-.01em;color:#1a1a1a}
+.loadwrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.loadwrap .ring{width:46px;height:46px;border-radius:50%;border:2.5px solid #e2e2e2;border-top-color:var(--red);animation:sp .9s linear infinite;margin-top:26px}
+.loadwrap .mb{position:absolute;bottom:calc(52px + env(safe-area-inset-bottom));font-size:23px;font-weight:300;letter-spacing:-.01em;color:#1a1a1a}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 0}
+.tl,.tr{display:flex;align-items:center;gap:18px}
+.ibtn{background:none;border:0;color:var(--red);padding:0;display:flex;cursor:pointer}
+.ibtn svg{width:20px;height:20px}
+.ibtn.grey{color:#555}
+.ibtn.grey svg{width:17px;height:17px}
+h1.title{font-size:28px;font-weight:400;letter-spacing:-.022em;padding:10px 16px 14px}
+h1.title.sm{font-size:20px;font-weight:400}
+.card{background:var(--card);border-radius:10px;margin:0 16px 10px;padding:14px}
+.ch{display:flex;align-items:flex-start;gap:10px}
+.ch .g{flex:1;min-width:0}
+.ci{width:20px;height:20px;color:var(--red);flex:none;margin-top:1px}
+.ci svg{width:20px;height:20px}
+.ct{font-size:14px;font-weight:500}
+.cs{font-size:11px;color:#6f6f6f;margin-top:2px}
+.chev{width:15px;height:15px;color:#8a8a8a;flex:none;margin-left:auto;margin-top:2px}
+.big{font-size:22px;font-weight:600;letter-spacing:-.025em;margin-top:10px;font-variant-numeric:tabular-nums}
+.total{font-size:27px;font-weight:600;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+.sub2{font-size:11px;color:#6f6f6f;margin-top:3px}
+.split{display:flex;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.split>div{flex:1;min-width:0}
+.split>div+div{border-left:1px solid var(--line);padding-left:12px}
+.split .lab{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#333}
+.split .lab svg{width:13px;height:13px;color:#555}
+.split .v{font-size:17px;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums}
+.split .d{font-size:10.5px;color:#6f6f6f;margin-top:3px}
+.label{font-size:13px;color:#000;padding:14px 16px 8px}
+.tileswrap{background:var(--card);border-radius:10px;margin:0 16px 12px;padding:10px 8px 6px}
+.tiles{display:flex;gap:8px}
+.tiles button{flex:1;background:#fff;border:0;border-radius:8px;padding:13px 4px;display:flex;flex-direction:column;align-items:center;gap:8px;font:inherit;font-size:9.5px;color:#333;cursor:pointer;line-height:1.15}
+.tc{width:32px;height:32px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center}
+.tc svg{width:16px;height:16px;color:var(--red)}
+.dots2{display:flex;gap:5px;justify-content:center;padding:9px 0 4px}
+.dots2 i{width:5px;height:5px;border-radius:50%;background:#c9c9c9}
+.dots2 i.on{background:#555}
+.search{margin:0 16px 12px;background:var(--card);border-radius:8px;padding:10px 12px;display:flex;gap:8px;align-items:center}
+.search svg{width:15px;height:15px;color:#8a8a8a;flex:none}
+.search input{border:0;background:none;font:inherit;font-size:12.5px;width:100%;outline:none}
+.search input::placeholder{color:#8a8a8a}
+.txrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.txrow:last-child{border-bottom:0}
+.txi{width:29px;height:29px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;flex:none}
+.txi svg{width:14px;height:14px;color:var(--red)}
+.txn{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txd{font-size:10.5px;color:#6f6f6f;margin-top:1px}
+.txr{text-align:right;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.txr .b{display:block;color:#8a8a8a;font-size:10.5px;margin-top:1px}
+.seg{display:flex;background:#eee;border-radius:8px;padding:3px;margin:0 0 14px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-size:11px;padding:7px 0;border-radius:6px;color:#555;cursor:pointer}
+.seg button.on{background:#fff;font-weight:600;color:#000;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.chips{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--card);border:0;border-radius:16px;padding:8px 12px;font:inherit;font-size:11px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.chips svg{width:10px;height:10px}
+.pill3{display:flex;gap:8px;margin:0 16px 14px}
+.pill3 button{flex:1;background:#fff;border:0;border-radius:50px;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:10px;color:#333;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.pill3 .pc{width:30px;height:30px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center}
+.pill3 .pc svg{width:15px;height:15px;color:var(--red)}
+.nav{display:flex;border-top:1px solid var(--line);background:#fff;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+.navitem{flex:1;background:none;border:0;font:inherit;font-size:8.5px;color:#8a8a8a;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.navitem svg{width:20px;height:20px}
+.navitem.on{color:var(--red)}
+.editpill{width:calc(100% - 32px);margin:14px 16px 12px;background:#fff;border:0;border-radius:22px;padding:13px;font:inherit;font-size:12.5px;font-weight:500;color:var(--red);cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.13)}
+.spark{width:92px;height:40px;flex:none}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:12px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:#6f6f6f}
+.kv span:last-child{font-weight:500;text-align:right}
+.foot{font-size:10px;color:#6f6f6f;padding:10px 16px 18px;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.foot svg{width:12px;height:12px;flex:none;margin-top:1px}
+.tabs{display:flex;gap:6px;padding:0 16px 14px;overflow-x:auto}
+.tabs button{flex:none;background:var(--card);border:0;border-radius:16px;padding:8px 12px;font:inherit;font-size:11px;cursor:pointer}
+.tabs button.on{background:#000;color:#fff}
+.login{padding:26px 20px calc(14px + env(safe-area-inset-bottom));min-height:100%;display:flex;flex-direction:column}
+.lg-title{font-size:23px;font-weight:400;letter-spacing:-.02em;line-height:1.25;margin-top:26px}
+.lg-title b{font-weight:600}
+.lg-sub{font-size:12.5px;color:#6b6b6b;line-height:1.5;margin-top:6px}
+.lg-key{width:34px;height:34px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;margin-top:22px}
+.lg-key svg{width:17px;height:17px;color:var(--red)}
+.dots{display:flex;gap:16px;margin:16px 0 2px;justify-content:center;min-height:14px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.6px solid #c4c4c4}
+.dots i.f{background:var(--red);border-color:var(--red)}
+.dots.shake{animation:shk .3s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:auto}
+.pad button{background:none;border:0;font:inherit;font-size:23px;height:56px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pad button span{width:62px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;background:var(--card)}
+.pad .padmin span{background:#fff}
+.pad .padmin svg{width:21px;height:21px;color:var(--red)}
+.pad .blank{pointer-events:none}
+.lg-help{text-align:center;font-size:11px;color:#6b6b6b;margin-top:10px}
+.lg-help a{color:var(--red);text-decoration:none}
+.biobtn{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--card);border:0;border-radius:4px;padding:12px;font:inherit;font-size:12.5px;margin-top:12px;cursor:pointer}
+.biobtn svg{width:15px;height:15px;color:var(--red)}
+.lg-foot{margin-top:12px;display:flex;align-items:center;gap:6px;font-size:9.5px;color:#8a8a8a;justify-content:center}
+.lg-foot svg{width:11px;height:11px}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;align-items:flex-end;z-index:60}
+.sheetbox{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:8px 8px calc(10px + env(safe-area-inset-bottom))}
+.sheetbox button{width:100%;background:none;border:0;padding:15px;font:inherit;font-size:14px;border-bottom:1px solid #f0f0f0;cursor:pointer;text-align:center}
+.sheetbox button:last-child{border-bottom:0;font-weight:600}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;z-index:70;padding:24px}
+.mbox{background:#fff;border-radius:14px;padding:22px 20px 16px;width:100%;max-width:320px;text-align:center}
+.mico{width:44px;height:44px;border-radius:50%;background:#1b2a41;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.mico svg{width:22px;height:22px}
+.mbox h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.mbox p{font-size:11.5px;color:#6f6f6f;line-height:1.5}
+.mbox .got{width:100%;background:#333;color:#fff;border:0;border-radius:6px;padding:12px;font:inherit;font-size:12.5px;font-weight:500;margin-top:16px;cursor:pointer}
+.mbox .learn{display:block;font-size:11px;color:#6f6f6f;margin-top:12px;cursor:pointer}
+.field{padding:11px 0;border-bottom:1px solid #f0f0f0}
+.field label{display:block;font-size:9.5px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.field input{width:100%;border:0;font:inherit;font-size:16px;background:none;outline:none}
+.field.bad input{color:var(--red)}
+.err{font-size:10.5px;color:var(--red);margin-top:5px;display:none}
+.err.show{display:block}
+.amtin{display:flex;align-items:baseline;gap:6px}
+.amtin span{font-size:12px;color:#9a9a9a}
+.amtin input{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.btnred{background:var(--red);color:#fff;border:0;border-radius:4px;padding:13px;font:inherit;font-size:13px;font-weight:600;width:100%;cursor:pointer}
+.btnred:disabled{background:#e5a3a3}
+.btnline{background:#fff;border:1px solid var(--red);color:var(--red);border-radius:4px;padding:12px;font:inherit;font-size:12.5px;font-weight:500;width:100%;cursor:pointer}
+.recap{background:var(--card);border-radius:10px;padding:14px}
+.rl{font-size:9.5px;color:#6f6f6f;text-transform:uppercase;letter-spacing:.06em}
+.rv{font-size:13px;font-weight:500;margin:2px 0 12px;word-break:break-word}
+.rv:last-child{margin-bottom:0}
+.rv.big{font-size:22px;font-weight:600;white-space:nowrap}
+.okwrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 22px 4px}
+.okc{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.okc svg{width:26px;height:26px}
+.okwrap h2{font-size:16px;font-weight:600}
+.okwrap p{font-size:11.5px;color:#6f6f6f;margin-top:4px}
+.coord{background:var(--card);border-radius:10px;padding:14px;margin:0 16px 12px}
+.coord-v{font-size:12.5px;font-weight:500;margin-top:2px;word-break:break-all;font-variant-numeric:tabular-nums}
+.copy{background:none;border:0;font:inherit;font-size:10.5px;color:var(--red);cursor:pointer;padding:0;margin-top:8px}
+.wrap{padding:0 16px}
+.pb{padding-bottom:18px}
+.stars{display:flex;gap:2px;margin-top:5px}
+.star{width:10px;height:10px;color:var(--red)}
+.bye{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:12px;color:#777}
+.spin{width:24px;height:24px;border:2px solid #ddd;border-top-color:var(--red);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ver{text-align:center;font-size:9px;color:#9a9a9a;margin-top:12px;padding-bottom:18px}
+</style>
+</head>
+<body>
+<div class="app"><div id="screen"></div><div id="nav" class="hide"></div><div id="sheet"></div></div>
+<script>
+const LOGO="https://www.ubs.com/etc.clientlibs/ubs/fit/design/resources/img/logo/UBS_Logo_Semibold.svg";
+const S={name:"Nicolas Greenberg",br:"BR 0984 12734122",hidden:false,pin:"",draft:null,ptab:0,
+accounts:[
+{id:"priv",t:"Compte privé",cur:"CHF",bal:39895454.01,chf:39895454.01,ib:"CH78 0024 0123 4567 8901 2"},
+{id:"curr",t:"Compte courant",cur:"CHF",bal:4240150.15,chf:4240150.15,ib:"CH72 0024 0998 8776 6554 4"},
+{id:"eur",t:"Compte EUR",cur:"EUR",bal:12330.00,chf:11496.74,ib:"CH93 0076 2011 6238 5295 77"},
+{id:"pil3",t:"Épargne 3e pilier",cur:"CHF",bal:5637359.10,chf:5637359.10,ib:"CH12 0024 0445 5667 7889 9"},
+{id:"safe",t:"Coffre-fort",cur:"CHF",bal:157150.00,chf:157150.00,ib:"CH75 0024 0771 1223 3445 5"}],
+pf:[{id:"p1",t:"Portefeuille 1",cur:"CHF",bal:1842850,cash:200000,cust:1642850,perf:13.12,gain:15291,dt:"13.12.2026",sp:"0,30 12,26 24,29 36,16 48,20 60,11 72,14 84,6 96,8"},
+{id:"p2",t:"Portefeuille 2",cur:"CHF",bal:1573300,cash:300000,cust:1273300,perf:16.10,gain:15291,dt:"13.12.2026",sp:"0,31 12,27 24,30 36,18 48,21 60,13 72,16 84,7 96,9"}],
+tx:[
+{n:"Stock 1",d:"15.05.2024",v:"EUR 300.00",b:"EUR 12'330.00",t:"Crédit",date:"15.05.2024",st:"Exécuté",cr:"EUR 300.03",m:"HEV1W"},
+{n:"Solde de clôture du compte titres",d:"15.05.2024",v:"EUR -30.00",b:"EUR 12'030.00",t:"Débit",date:"15.05.2024",st:"Exécuté",cr:"EUR 30.03",m:"HEV1W"},
+{n:"Stock 2",d:"15.05.2024",v:"EUR -30.00",b:"CHF 12'060.00",t:"Débit",date:"15.05.2024",st:"Exécuté",cr:"EUR 30.03",m:"HEV1W"},
+{n:"Migrol Zürich Altstetten",d:"21.12.2026",v:"CHF -84.30",b:"CHF 39'895'369.71",t:"Débit",date:"21.12.2026",st:"Exécuté",cr:"CHF 84.30",m:"HEV2K"},
+{n:"Coop Zürich Oerlikon",d:"21.12.2026",v:"CHF -96.45",b:"CHF 39'895'454.01",t:"Débit",date:"21.12.2026",st:"Exécuté",cr:"CHF 96.45",m:"HEV3L"}]
+};
+const accountsTotal=()=>S.accounts.reduce((a,b)=>a+b.chf,0);
+const invTotal=()=>S.pf.reduce((a,b)=>a+b.bal,0);
+const netTotal=()=>accountsTotal()+invTotal();
+const fmt=n=>n.toLocaleString("de-CH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const nf=n=>n.toLocaleString("de-CH");
+const pctv=n=>(n>0?"+":"")+n.toLocaleString("de-CH",{minimumFractionDigits:2,maximumFractionDigits:2})+" %";
+
+function keysSVG(c){const key=m=>{const t=(y,w)=><rect x="${m>0?65:65-w}" y="${y}" width="${w}" height="4.4" rx="1" fill="${c}" stroke="none"/>;return <circle cx="65" cy="93" r="10.6"/><circle cx="65" cy="80" r="3.1" fill="${c}" stroke="none"/><circle cx="56.9" cy="96.4" r="3.1" fill="${c}" stroke="none"/><circle cx="73.1" cy="96.4" r="3.1" fill="${c}" stroke="none"/><path d="M65 82.6V24"/><rect x="58.8" y="31" width="12.4" height="3.6" rx="1" fill="${c}" stroke="none"/>${t(40,11)}${t(50,8.6)}${t(60,6.2)};};return <svg viewBox="0 0 130 120" fill="none" stroke="${c}" stroke-width="5.2" stroke-linecap="round" style="height:100%"><g transform="rotate(-33 65 26)">${key(-1)}</g><g transform="rotate(33 65 26)">${key(1)}</g>${key(1)}</svg>;}
+function logo(h){h=h||22;return <span class="logo" style="height:${h}px"><img src="${LOGO}" alt="UBS" style="height:${h}px;width:auto" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">${keysSVG("#000")}<b class="word" style="font-size:${(h*0.9).toFixed(1)}px">UBS</b></span></span>;}
+
+const I=(p,s)=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s||1.5}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>;
+const IC={
+home:I('<path d="M3.6 10.6 12 3.6l8.4 7v9a1.4 1.4 0 0 1-1.4 1.4H5a1.4 1.4 0 0 1-1.4-1.4v-9Z"/><path d="M9.6 21v-5.6h4.8V21"/>'),
+assets:I('<path d="M12 3 4.5 6.4v5.3c0 4.3 3.2 7.6 7.5 8.6 4.3-1 7.5-4.3 7.5-8.6V6.4L12 3Z"/><path d="M12 8.5v5.2M12 16.4v.1"/>'),
+accounts:I('<ellipse cx="12" cy="6.6" rx="7.4" ry="3.1"/><path d="M4.6 6.6v10.8c0 1.7 3.3 3.1 7.4 3.1s7.4-1.4 7.4-3.1V6.6"/><path d="M4.6 12c0 1.7 3.3 3.1 7.4 3.1s7.4-1.4 7.4-3.1"/>'),
+trade:I('<path d="M3.5 17.5 9 11l3.5 3 7-8.5"/><path d="M15.5 5.5H20v4.5"/>'),
+more:I('<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>'),
+person:I('<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.5c0-3.6 3.2-6 7.2-6s7.2 2.4 7.2 6"/>'),
+help:I('<circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.3 2.3c-.7.3-1 .9-1 1.7v.4"/><circle cx="12" cy="17" r=".85" fill="currentColor" stroke="none"/>'),
+chat:I('<path d="M4 5.2h16v10.4H9.6L4 19.8V5.2Z"/>'),
+bars:I('<path d="M4 20V11M10 20V5M16 20v-6M21 20V8"/>',1.8),
+info:I('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/>'),
+clock:I('<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 1.9"/>'),
+dots:I('<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>'),
+back:I('<path d="m14.5 5-7 7 7 7"/>',1.8),
+chev:I('<path d="m9 5 7 7-7 7"/>',1.7),
+down:I('<path d="m5 9 7 7 7-7"/>',1.7),
+search:I('<circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.5 4.5"/>',1.7),
+flag:I('<path d="M6 3.5v17"/><path d="M6 4.5h11l-2 4 2 4H6"/>'),
+book:I('<path d="M5 4.5h6.5v15H5zM12.5 4.5H19v15h-6.5z"/>'),
+doc:I('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/>'),
+arrow:I('<path d="M4 12h15"/><path d="m13.5 6 6 6-6 6"/>'),
+card:I('<rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.6h19"/>'),
+chart:I('<path d="M3.5 19 9 12l3.5 3 8-9.5"/>'),
+lock:I('<rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.4"/><path d="M8 10.6V8a4 4 0 0 1 8 0v2.6"/>'),
+plus:I('<path d="M12 5v14M5 12h14"/>',1.7),
+face:I('<path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16"/><path d="M9 9.6v1.8M15 9.6v1.8M12 9.6v3.3h-1M9.7 16.3a4 4 0 0 0 4.6 0"/>'),
+del:I('<path d="M9 5h11a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H9l-6-7 6-7Z"/><path d="m12.5 9.5 5 5M17.5 9.5l-5 5"/>'),
+key:I('<circle cx="8" cy="8" r="4.2"/><path d="m11 11 8 8M16 16l2-2"/>'),
+check:I('<path d="m4.5 12.5 5 5 10-11"/>',2.4),
+star:I('<path d="m12 3.6 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 10l6-.8L12 3.6Z"/>',1.2),
+coins:I('<ellipse cx="12" cy="6.6" rx="7.4" ry="3.1"/><path d="M4.6 6.6v10.8c0 1.7 3.3 3.1 7.4 3.1s7.4-1.4 7.4-3.1V6.6"/>'),
+scanup:I('<path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16"/><path d="M12 9v5M9.8 11.2 12 9l2.2 2.2"/>'),
+eyeoff:I('<path d="M3 3l18 18M10 5.9A9.6 9.6 0 0 1 12 5.7c6 0 9.5 6.3 9.5 6.3a17 17 0 0 1-3.4 4M6.4 7.9A16.6 16.6 0 0 0 2.5 12s3.5 6.3 9.5 6.3a9 9 0 0 0 3.4-.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'),
+eye:I('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>'),
+list:I('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+msg:I('<path d="M4 5.2h16v10.4H9.6L4 19.8V5.2Z"/>')
+};
+
+function mount(h,opt){opt=opt||{};const sc=document.getElementById("screen");sc.innerHTML=h;sc.scrollTop=0;sc.classList.remove("in");void sc.offsetWidth;sc.classList.add("in");
+sc.classList.toggle("hid",S.hidden);
+const nv=document.getElementById("nav");
+if(opt.tab===undefined){nv.classList.add("hide");nv.innerHTML="";}else{nv.classList.remove("hide");nv.innerHTML=navHTML(opt.tab);}
+document.getElementById("sheet").innerHTML="";if(opt.after)opt.after();}
+function navHTML(a){const it=[["Accueil",IC.home,"home"],["Fortune",IC.assets,"assets"],["Comptes",IC.accounts,"accounts"],["E-Trading",IC.trade,"etrading"],["Plus",IC.more,"more"]];return <div class="nav">${it.map(([l,i,f],k)=><button class="navitem ${k===a?'on':''}" onclick="${f}()"><span>${i}</span>${l}</button>).join("")}</div>;}
+function closeSheet(){document.getElementById("sheet").innerHTML="";}
+function head(){return <div class="top"><div class="tl"><button class="ibtn" onclick="more()">${IC.person}</button></div><div class="tr"><button class="ibtn" onclick="etrading()">${IC.bars}</button><button class="ibtn">${IC.help}</button><button class="ibtn" onclick="messages()">${IC.chat}</button></div></div>;}
+function sub(title,to,right){return <div class="top"><div class="tl"><button class="ibtn" onclick="${to}()">${IC.back}</button></div><div class="tr">${right||<button class="ibtn">${IC.help}</button><button class="ibtn grey">${IC.dots}</button>}</div></div><h1 class="title sm" style="padding-top:6px">${title}</h1>;}
+function chevSvg(){return <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 5 7 7-7 7"/></svg>;}
+
+/* ÉCRANS DE DÉMARRAGE */
+function splash(){mount(<div class="splash">${logo(52)}<div class="mb">Mobile Banking</div></div>);setTimeout(loading,1400);}
+function loading(){mount(<div class="loadwrap">${logo(52)}<div class="ring"></div><div class="mb">Mobile Banking</div></div>);setTimeout(login,1500);}
+
+function login(){S.pin="";
+mount(`<div class="login"><div>${logo(24)}</div><div class="lg-key">${IC.key}</div>
+<h1 class="lg-title">Bonjour <b>${S.name.split(" ")[0]}</b></h1>
+<p class="lg-sub">Saisissez votre code PIN à 6 chiffres<br>pour vous connecter.</p>
+<div class="dots" id="dots">${"<i></i>".repeat(6)}</div>
+<div class="lg-help"><a onclick="alert('Lien de réinitialisation envoyé.')">Code PIN oublié ?</a></div>
+<div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(d=><button data-d="${d}"><span>${d}</span></button>).join("")}<button class="padmin blank"></button><button data-d="0"><span>0</span></button><button class="padmin" id="pdel"><span>${IC.del}</span></button></div>
+<button class="biobtn" id="pface">${IC.face} Connexion avec Face ID</button>
+<div class="lg-foot">${IC.lock} Connexion sécurisée · UBS Switzerland AG</div></div>`);
+document.getElementById("pad").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.d)return;if(S.pin.length<6)S.pin+=b.dataset.d;paint();if(S.pin.length===6)setTimeout(submit,180);};
+document.getElementById("pdel").onclick=()=>{S.pin=S.pin.slice(0,-1);paint();};
+document.getElementById("pface").onclick=()=>{S.pin="123456";paint();setTimeout(home,400);};
+function paint(){document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("f",i<S.pin.length));}
+function submit(){const d=document.getElementById("dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");setTimeout(home,400);}}
+
+function spark(p,color){return <svg viewBox="0 0 96 34" class="spark" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${color}" stroke-width="1.4"/></svg>;}
+function pfCard(p){return `<div class="card" onclick="portfolio('${p.id}')" style="cursor:pointer"><div class="ch"><div class="ci">${IC.flag}</div><div class="g"><div class="ct">${p.t}</div></div><div class="cs">${p.dt}</div>${chevSvg()}</div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between"><div><div class="big blur">CHF ${nf(p.bal)}</div><div class="sub2 pos">${pctv(p.perf)} CHF ${nf(p.gain)}</div></div>
+${spark(p.sp,'#0f8a4a')}</div>
+<div class="sub2" style="text-align:right">YTD</div></div>`;}
+
+function home(){
+mount(`${head()}<h1 class="title">Accueil</h1>
+<div class="tileswrap">
+<div class="tiles">
+<button onclick="alert('Scanner et téléverser')"><span class="tc">${IC.scanup}</span>Scan &amp; Upload</button>
+<button onclick="togEye()"><span class="tc">${S.hidden?IC.eye:IC.eyeoff}</span>${S.hidden?"Afficher":"Masquer"}</button>
+<button onclick="positions()"><span class="tc">${IC.list}</span>Positions</button>
+</div>
+<div class="dots2"><i class="on"></i><i></i></div>
+</div>
+<div class="card"><div class="ch"><div class="ci">${IC.flag}</div><div class="g"><div class="ct">Total fortune nette</div><div class="cs">2 relations bancaires</div></div>${chevSvg()}</div>
+<div class="total blur">CHF ${fmt(netTotal())}</div>
+<div class="split">
+<div><div class="lab">${IC.coins} Comptes</div><div class="v blur">CHF ${fmt(accountsTotal())}</div><div class="d">À ce jour</div></div>
+<div><div class="lab">${IC.chart} Placements</div><div class="v blur">CHF ${fmt(invTotal())}</div><div class="d">En date d'hier</div></div>
+</div></div>
+<div class="label">Portefeuilles</div>
+${S.pf.map(pfCard).join("")}
+<button class="editpill" onclick="editHome()">Modifier l'écran d'accueil</button>`,{tab:0});}
+function togEye(){S.hidden=!S.hidden;home();}
+
+function editHome(){
+mount(`${sub("Modifier l'écran d'accueil","home")}<div class="wrap pb">
+<p class="cs" style="margin-bottom:12px">Affiché sur votre écran d'accueil</p>
+${["Total fortune nette","Portefeuilles","Comptes","Actions rapides"].map(t=><div class="kv"><span>${t}</span><span>Affiché ›</span></div>).join("")}
+<p class="cs" style="margin:16px 0 8px">Widgets disponibles</p>
+<div class="kv"><span>Positions</span><span>Ajouter ›</span></div>
+<div class="kv"><span>Transactions</span><span>Ajouter ›</span></div>
+<div class="kv"><span>Actualités</span><span>Ajouter ›</span></div>
+<button class="btnred" style="margin-top:18px" onclick="home()">Enregistrer</button></div>`,{tab:0});}
+
+function assets(){
+mount(`${head()}<h1 class="title">Fortune</h1>
+<div class="card"><div class="ch"><div class="ci">${IC.flag}</div><div class="g"><div class="ct">Total fortune nette</div><div class="cs">2 relations bancaires</div></div></div>
+<div class="total blur">CHF ${fmt(netTotal())}</div></div>
+<div class="label">Relations bancaires</div>
+<div class="card"><div class="ch"><div class="ci">${IC.person}</div><div class="g"><div class="ct">${S.name}</div><div class="cs">${S.br}</div></div>${chevSvg()}</div>
+<div class="big blur">CHF ${fmt(accountsTotal())}</div><div class="sub2 neg">-1.52 % CHF 794'130</div></div>
+<div class="label">Portefeuilles</div>
+${S.pf.map(pfCard).join("")}
+<div class="pb"></div>`,{tab:1});}
+
+function portfolio(id){
+const p=S.pf.find(x=>x.id===id)||S.pf[0];
+mount(`${sub(p.t,"assets")}
+<div class="wrap pb"><div class="card" style="margin:0 0 12px"><div class="ch"><div class="ci">${IC.doc}</div><div class="g"><div class="ct">Total fortune nette du portefeuille</div></div><div class="cs" style="display:flex;align-items:center;gap:4px">31.07.2024 ${IC.chev}</div></div>
+<div class="big">CHF ${nf(p.bal)}</div><div class="sub2">${p.t} · ${S.name}</div>
+<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+<div class="kv" style="padding:8px 0"><span>Comptes de liquidités</span><span>CHF ${nf(p.cash)}</span></div>
+<div class="kv" style="padding:8px 0"><span>Compte de dépôt</span><span>CHF ${nf(p.cust)}</span></div></div></div>
+<div class="pill3" style="margin:0 0 16px">
+<button onclick="positions()"><span class="pc">${IC.book}</span>Positions</button>
+<button onclick="alert('Ordre d’achat')"><span class="pc">${IC.plus}</span>Acheter</button>
+<button onclick="alert('Ordre de vente')"><span class="pc">${IC.arrow}</span>Vendre</button></div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;margin-bottom:10px">Performance brute (TWR) <span style="width:13px;height:13px;color:#8a8a8a">${IC.info}</span></div>
+<div class="seg"><button class="on">YTD</button><button>1A</button><button>3A</button><button>5A</button><button>Max</button></div>
+<div class="cs">31.12.2023 - 31.07.2024</div>
+<div class="big pos" style="margin-top:6px">${pctv(p.perf)}</div><div class="cs">CHF ${nf(p.gain)}</div>
+<svg viewBox="0 0 300 100" style="width:100%;height:100px;margin-top:8px"><line x1="0" y1="18" x2="300" y2="18" stroke="#eee"/><line x1="0" y1="58" x2="300" y2="58" stroke="#eee"/><line x1="0" y1="92" x2="300" y2="92" stroke="#eee"/><polyline points="0,80 30,74 60,78 90,62 120,66 150,50 180,54 210,38 240,42 270,26 300,22" fill="none" stroke="#0f8a4a" stroke-width="2"/></svg>
+<div style="display:flex;justify-content:space-between;font-size:9px;color:#8a8a8a"><span>+10 %</span><span>0 %</span><span>-10 %</span></div>
+<button class="btnline" style="margin-top:16px" onclick="alert('Plus de détails')">Plus de détails</button></div>`,{tab:1});}
+
+function positions(){
+mount(${sub("Positions","portfolio",<button class="ibtn">${IC.clock}</button><button class="ibtn grey">${IC.dots}</button>`)}
+<div class="chips"><button>Placement ${IC.down}</button><button>Catégorie ${IC.down}</button><button>Devise ${IC.down}</button></div>
+<div class="card"><div class="ch"><div class="ci">${IC.doc}</div><div class="g"><div class="ct">Total fortune nette du portefeuille</div></div>${chevSvg()}</div><div class="big">CHF ${nf(invTotal())}</div><div class="cs">À ce jour</div></div>
+<div class="label">Liquidités</div>
+<div class="card"><div class="ch"><div class="g"><div class="ct">EUR/CHF</div><div class="cs">EB237998D</div></div>${chevSvg()}</div>
+<div style="display:flex;justify-content:space-between;margin-top:12px"><div><div class="cs">Montant</div><div class="ct" style="margin-top:2px">EUR 190'000</div></div><div style="text-align:right"><div class="cs">Valeur de marché</div><div class="ct neg" style="margin-top:2px">CHF -4'000</div></div></div></div>
+<div class="label">Actions</div>
+<div class="card" onclick="position()" style="cursor:pointer"><div class="ch"><div class="g"><div class="ct">Nestlé SA</div><div class="cs">Symbole : NESN</div></div>${chevSvg()}</div>
+<div style="display:flex;justify-content:space-between;margin-top:12px">
+<div><div class="ct">4'000</div><div class="cs">3'980 ⓘ</div><div class="cs">Unités</div></div>
+<div style="text-align:right"><div class="ct">CHF 79.90</div><div class="cs">Prix de marché</div></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:12px">
+<div><div class="ct pos">+46.5 %</div><div class="cs">P/L non réalisé</div></div>
+<div style="text-align:right"><div class="ct">CHF 319'600.00</div><div class="cs">Valeur de marché</div></div></div></div>
+<div class="foot">${IC.info}<span>L'icône signale les mouvements intrajournaliers</span></div><div class="pb"></div>`,{tab:1,after:()=>setTimeout(modal,700)});}
+function modal(){document.getElementById("sheet").innerHTML=<div class="modal" onclick="if(event.target.className==='modal')closeSheet()"><div class="mbox"><div class="mico">${IC.clock}</div><h3>Valeurs actualisées</h3><p>Les valeurs de vos positions sont désormais actualisées avec les données intrajournalières.</p><button class="got" onclick="closeSheet()">Compris</button><span class="learn" onclick="closeSheet()">En savoir plus</span></div></div>;}
+
+function position(){const tabs=["Détails de la position","Données de marché","Transactions"];
+mount(${sub("Nestlé SA","positions",<button class="ibtn">${IC.clock}</button><button class="ibtn grey">${IC.dots}</button>`)}
+<div class="tabs">${tabs.map((t,i)=><button class="${S.ptab===i?'on':''}" onclick="S.ptab=${i};position()">${t}</button>).join("")}</div>
+<div class="wrap pb">
+${S.ptab===0?`<div class="card" style="margin:0 0 12px"><div class="ch"><div class="g"><div class="ct">Nestlé SA</div><div class="cs">Actions nominatives Nestlé SA (NESN)</div></div>${chevSvg()}</div>
+<div class="kv" style="padding:10px 0;border-top:1px solid var(--line);margin-top:10px"><span>Unités</span><span>4'000</span></div>
+<div class="kv" style="padding:10px 0"><span>Prix de marché</span><span>CHF 79.90</span></div>
+<div class="kv" style="padding:10px 0"><span>Valeur de marché</span><span>CHF 319'600.00</span></div>
+<div class="kv" style="padding:10px 0"><span>P/L non réalisé</span><span class="pos">+46.5 %</span></div>
+<div class="kv" style="padding:10px 0;border-bottom:0"><span>ISIN</span><span>CH0038869001</span></div></div>`:""}
+${S.ptab===1?<div class="card" style="margin:0 0 12px"><div class="kv" style="padding:10px 0"><span>Achat</span><span>CHF 79.85</span></div><div class="kv" style="padding:10px 0"><span>Vente</span><span>CHF 79.95</span></div><div class="kv" style="padding:10px 0"><span>Fourchette du jour</span><span>CHF 79.20 - 80.30</span></div><div class="kv" style="padding:10px 0;border-bottom:0"><span>Volume</span><span>1'284'300</span></div></div>:""}
+${S.ptab===2?<div class="card" style="margin:0 0 12px">${S.tx.slice(0,3).map((t,i)=><div class="txrow" onclick="txd(${i})"><div class="txi">${IC.doc}</div><div class="g"><div class="txn">${t.n}</div><div class="txd">${t.d}</div></div><div class="txr">${t.v}<span class="b">${t.b}</span></div></div>).join("")}</div>:""}
+<div class="pill3" style="margin:0"><button onclick="alert('Acheter')"><span class="pc">${IC.plus}</span>Acheter</button><button onclick="alert('Vendre')"><span class="pc">${IC.arrow}</span>Vendre</button><button onclick="alert('Liste de suivi')"><span class="pc">${IC.star}</span>Suivre</button></div></div>`,{tab:1});}
+
+function accounts(){
+mount(`${head()}<h1 class="title">Comptes</h1>
+<div class="label" style="padding-top:0">Comptes</div>
+${S.accounts.map(a=>`<div class="card" onclick="account('${a.id}')" style="cursor:pointer"><div class="ch"><div class="ci">${IC.coins}</div><div class="g"><div class="ct">${a.t}</div><div class="cs">${a.ib}</div></div>${chevSvg()}</div>
+<div class="big blur">${a.cur} ${fmt(a.bal)}</div>${a.cur!=="CHF"?<div class="sub2">CHF ${fmt(a.chf)}</div>:<div class="sub2">CHF</div>}</div>`).join("")}
+<div class="pb"></div>`,{tab:2});}
+
+function account(id){const a=S.accounts.find(x=>x.id===id)||S.accounts[0];
+mount(`${sub(a.t,"accounts")}
+<div class="search">${IC.search}<input id="q" placeholder="Émetteur, bénéficiaire, communication..." oninput="filt(this.value)"></div>
+<div class="pill3"><button onclick="alert('Informations')"><span class="pc">${IC.info}</span>Informations</button><button onclick="transferStart()"><span class="pc">${IC.arrow}</span>Virement</button><button onclick="alert('Paiement sur carte')"><span class="pc">${IC.card}</span>Paiement carte</button></div>
+<div class="card"><div class="ch"><div class="ci">${IC.doc}</div><div class="g"><div class="ct">Solde du compte</div></div></div>
+<div class="big blur">${a.cur} ${fmt(a.bal)}</div>
+<div class="cs">CHF ${fmt(a.chf)}</div><div class="cs">${a.ib}</div></div>
+<div class="label">Aujourd'hui</div>
+<div class="card" id="txl">${S.tx.map((t,i)=><div class="txrow" onclick="txd(${i})"><div class="txi">${IC.doc}</div><div class="g"><div class="txn">${t.n}</div><div class="txd">${t.d}</div></div><div class="txr">${t.v}<span class="b">${t.b}</span></div></div>).join("")}</div>
+<div class="coord"><div class="rl">Titulaire</div><div class="coord-v">${S.name}</div><div class="rl" style="margin-top:10px">IBAN</div><div class="coord-v">${a.ib}</div><div class="rl" style="margin-top:10px">BIC / SWIFT</div><div class="coord-v">UBSWCHZH80A</div><button class="copy" onclick="navigator.clipboard&&navigator.clipboard.writeText('${a.ib.replace(/ /g,"")}');this.textContent='IBAN copié'">Copier l'IBAN</button></div>
+<div class="pb"></div>`,{tab:2});}
+function filt(q){const s=q.toLowerCase();const l=S.tx.map((t,i)=>[t,i]).filter(([t])=>t.n.toLowerCase().includes(s));
+document.getElementById("txl").innerHTML=l.length?l.map(([t,i])=><div class="txrow" onclick="txd(${i})"><div class="txi">${IC.doc}</div><div class="g"><div class="txn">${t.n}</div><div class="txd">${t.d}</div></div><div class="txr">${t.v}<span class="b">${t.b}</span></div></div>).join(""):<div class="cs" style="padding:12px 0">Aucun résultat</div>;}
+
+function txd(i){const t=S.tx[i];
+mount(`${sub("Détails de la transaction","accounts")}
+<div class="card" style="margin-top:6px"><div class="big" style="margin-top:0">${t.v}</div></div>
+<div class="card"><div class="cs">Solde après la transaction</div><div class="ct" style="margin-top:3px">${t.b}</div></div>
+<div class="card"><div class="ch"><div class="g"><div class="ct">${t.n}</div><div class="cs">${t.t}</div></div><div class="txi">${IC.doc}</div></div></div>
+<div class="card"><div class="cs">Date de la transaction</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:3px"><div class="ct">${t.date}</div><div class="cs" style="display:flex;align-items:center;gap:4px">Toutes les dates ${IC.chev}</div></div></div>
+<div class="card"><div class="cs">Statut de suivi</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:3px"><div class="ct">${t.st}</div>${chevSvg()}</div>
+<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><div class="cs">Montant crédité</div><div class="ct" style="margin-top:3px">${t.cr}</div></div></div>
+<div class="card"><div class="cs">Référence mandat</div><div class="ct" style="margin-top:3px">${t.m}</div>
+<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><div class="cs">N° de référence</div></div></div>
+<div class="pb"></div>`,{tab:2});}
+
+function etrading(){
+mount(`${head()}<h1 class="title">E-Trading</h1>
+<div class="search">${IC.search}<input placeholder="Rechercher actions, ETF, obligations, fonds"></div>
+<div class="label" style="padding-top:0">Liste de suivi</div>
+<div class="card">${[["Nestlé SA","NESN","CHF 79.90","+0.42 %","pos"],["Roche Holding AG","ROG","CHF 268.50","+1.18 %","pos"],["UBS Group AG","UBSG","CHF 28.40","-0.64 %","neg"]].map(([n,s,p,c,k])=><div class="txrow" onclick="position()"><div class="txi">${IC.chart}</div><div class="g"><div class="txn">${n}</div><div class="txd">${s}</div></div><div class="txr">${p}<span class="b ${k}">${c}</span></div></div>).join("")}</div>
+<div class="label">Marchés</div>
+<div class="card"><div class="kv"><span>SMI</span><span class="pos">+0.38 %</span></div><div class="kv"><span>DAX</span><span class="neg">-0.12 %</span></div><div class="kv"><span>S&amp;P 500</span><span class="pos">+0.54 %</span></div><div class="kv" style="border-bottom:0"><span>EUR/CHF</span><span class="neg">-0.09 %</span></div></div>
+<div class="pb"></div>`,{tab:3});}
+
+function more(){
+mount(`${head()}<h1 class="title">Plus</h1>
+<div class="card"><div class="ch"><div class="ci">${IC.person}</div><div class="g"><div class="ct">${S.name}</div><div class="cs">Private Banking · depuis 2014</div></div>${chevSvg()}</div></div>
+<div class="card">${["Messages","Documents","Sécurité et accès","Paramètres","Assistance 24/7"].map(t=><div class="kv"><span>${t}</span><span>›</span></div>).join("")}</div>
+<div class="card"><div class="kv"><span>Notifications</span><span>Activées</span></div><div class="kv"><span>Connexion biométrique</span><span>Activée</span></div></div>
+<div class="wrap pb"><button class="btnline" onclick="logout()">Se déconnecter</button><div class="ver">UBS Mobile Banking · 9.42.0 · Suisse</div></div>`,{tab:4});}
+function messages(){mount(${sub("Messages","more")}<div class="wrap pb">${[["Nouveau document disponible","Relevé de novembre 2026 · Aujourd'hui"],["Paiement comptabilisé","Migrol Zürich Altstetten · CHF 84.30"],["Nouvelle règle 3-D Secure","Activez la confirmation dans l'app · 18 déc."]].map(([t,s])=><div class="card" style="margin:0 0 10px"><div class="ch"><div class="ci">${IC.msg}</div><div class="g"><div class="ct">${t}</div><div class="cs">${s}</div></div></div></div>).join("")}</div>,{tab:4});}
+function logout(){mount(<div class="bye"><div class="spin"></div><p>Déconnexion…</p></div>);setTimeout(login,700);}
+
+/* VIREMENT */
+const IBLEN={CH:21,LI:21,FR:27,DE:22,IT:27,AT:20,BE:16,NL:18,LU:20,ES:24,GB:22,PT:25,IE:22,DK:18,SE:24,NO:15,FI:18,PL:28};
+const BEN=[{n:"Helvetia Immobilien AG",ib:"CH04 0483 5012 3456 7890 1"},{n:"Anna Greenberg",ib:"CH75 0024 0123 4567 8901 3"},{n:"Fiduciaire Léman SA",ib:"CH16 0076 2201 1623 8529 5"}];
+const clean=v=>v.replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,34);
+const fIban=v=>clean(v).replace(/(.{4})/g,"$1 ").trim();
+function ibanOk(v){const s=clean(v);if(!/^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(s))return false;const L=IBLEN[s.slice(0,2)];if(!L||s.length!==L)return false;const r=s.slice(4)+s.slice(0,4);let rem=0;for(const c of r){const n=/[0-9]/.test(c)?c:String(c.charCodeAt(0)-55);for(const d of n)rem=(rem*10+ +d)%97;}return rem===1;}
+const pAmt=v=>{const s=String(v).replace(/['\s]/g,"").replace(",",".");const n=parseFloat(s);return isNaN(n)?0:Math.round(n*100)/100;};
+const today=()=>new Date().toLocaleDateString("fr-CH",{day:"2-digit",month:"2-digit",year:"numeric"});
+function transferStart(){S.draft={name:"",iban:"",amount:"",ref:""};form();}
+function form(){const d=S.draft;
+mount(`${sub("Virement","accounts")}
+<div class="chips">${BEN.map((b,i)=><button onclick="pick(${i})">${b.n}</button>).join("")}</div>
+<div class="wrap"><div class="field" id="fN"><label>Bénéficiaire</label><input id="inN" placeholder="Nom ou raison sociale" value="${d.name}"><div class="err" id="eN">Indiquez un nom</div></div>
+<div class="field" id="fI"><label>IBAN</label><input id="inI" placeholder="CH00 0000 0000 0000 0000 0" value="${d.iban}" spellcheck="false"><div class="err" id="eI">IBAN invalide</div></div>
+<div class="field"><label>Montant</label><div class="amtin"><span>CHF</span><input id="inA" placeholder="0.00" inputmode="decimal" value="${d.amount}"></div><div class="err" id="eA">Montant supérieur au solde disponible</div></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px"><span class="cs">Disponible : CHF ${fmt(S.accounts[0].bal)}</span><a style="font-size:10.5px;color:var(--red)" onclick="fillAll()">Tout transférer</a></div>
+<div class="field"><label>Communication (facultatif)</label><input id="inR" placeholder="Motif du paiement" value="${d.ref}"></div>
+<div class="field" style="border:0"><label>Date d'exécution</label><div style="font-size:13px">Aujourd'hui, ${today()}</div></div>
+<button class="btnred" id="next" style="margin:12px 0 18px" disabled>Continuer</button></div>`,{tab:2});
+const n=document.getElementById("inN"),ib=document.getElementById("inI"),am=document.getElementById("inA"),rf=document.getElementById("inR");
+n.oninput=()=>{S.draft.name=n.value;chk();};
+ib.oninput=()=>{ib.value=fIban(ib.value);S.draft.iban=ib.value;chk();};
+am.oninput=()=>{S.draft.amount=am.value;chk();};
+rf.oninput=()=>{S.draft.ref=rf.value;};
+document.getElementById("next").onclick=confirmStep;chk();
+function chk(){const vn=n.value.trim().length>1,vi=ibanOk(ib.value),va=pAmt(am.value)>0&&pAmt(am.value)<=S.accounts[0].bal;
+document.getElementById("fN").classList.toggle("bad",n.value.length>0&&!vn);
+document.getElementById("fI").classList.toggle("bad",ib.value.length>0&&!vi);
+document.getElementById("eI").classList.toggle("show",ib.value.length>4&&!vi);
+document.getElementById("eA").classList.toggle("show",pAmt(am.value)>S.accounts[0].bal);
+document.getElementById("next").disabled=!(vn&&vi&&va);}}
+function pick(i){S.draft.name=BEN[i].n;S.draft.iban=BEN[i].ib;form();}
+function fillAll(){S.draft.amount=fmt(S.accounts[0].bal).replace(/'/g,"");form();}
+
+function confirmStep(){const d=S.draft;
+mount(`${sub("Contrôle","form")}
+<div class="wrap"><div class="recap"><div class="rl">Montant</div><div class="rv big">CHF ${fmt(pAmt(d.amount))}</div><div class="rl">Bénéficiaire</div><div class="rv">${d.name}</div><div class="rl">IBAN</div><div class="rv">${fIban(d.iban)}</div>${d.ref?<div class="rl">Communication</div><div class="rv">${d.ref}</div>:""}<div class="rl">Compte débité</div><div class="rv">Compte privé · ${S.accounts[0].ib}</div><div class="rl">Date d'exécution</div><div class="rv">Aujourd'hui, ${today()}</div></div>
+<div class="cs" style="display:flex;gap:7px;align-items:center;margin-top:14px">${IC.lock} Sécurisé par UBS</div>
+<button class="btnred" id="cf" style="margin:14px 0 18px">Confirmer avec Face ID</button></div>`,{tab:2});
+document.getElementById("cf").onclick=()=>{const b=document.getElementById("cf");b.disabled=true;b.textContent="Vérification…";setTimeout(execute,800);};}
+
+function execute(){const d=S.draft,a=pAmt(d.amount);
+S.accounts[0].bal=Math.round((S.accounts[0].bal-a)*100)/100;S.accounts[0].chf=S.accounts[0].bal;
+S.tx.unshift({n:d.name,d:today(),v:"CHF -"+fmt(a),b:"CHF "+fmt(S.accounts[0].bal),t:"Débit",date:today(),st:"Exécuté",cr:"CHF "+fmt(a),m:"HEV4M"});
+mount(`<div class="okwrap"><div class="okc">${IC.check}</div><h2>Virement exécuté</h2><p>Le bénéficiaire a été crédité.</p></div>
+<div class="wrap"><div class="recap"><div class="rl">Montant</div><div class="rv big">CHF ${fmt(a)}</div><div class="rl">Bénéficiaire</div><div class="rv">${d.name}</div><div class="rl">IBAN</div><div class="rv">${fIban(d.iban)}</div><div class="rl">Nouveau solde</div><div class="rv">CHF ${fmt(S.accounts[0].bal)}</div></div>
+<button class="btnline" style="margin-top:14px" onclick="transferStart()">Nouveau virement</button><button class="btnred" style="margin-top:8px;margin-bottom:18px" onclick="home()">Retour à l'accueil</button></div>`,{tab:2});}
+
+splash();
+</script>
+</body>
+</html>
