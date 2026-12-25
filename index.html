@@ -206,10 +206,10 @@ const fmt=n=>n.toLocaleString("de-CH",{minimumFractionDigits:2,maximumFractionDi
 const nf=n=>n.toLocaleString("de-CH");
 const pctv=n=>(n>0?"+":"")+n.toLocaleString("de-CH",{minimumFractionDigits:2,maximumFractionDigits:2})+" %";
 
-function keysSVG(c){const key=m=>{const t=(y,w)=><rect x="${m>0?65:65-w}" y="${y}" width="${w}" height="4.4" rx="1" fill="${c}" stroke="none"/>;return <circle cx="65" cy="93" r="10.6"/><circle cx="65" cy="80" r="3.1" fill="${c}" stroke="none"/><circle cx="56.9" cy="96.4" r="3.1" fill="${c}" stroke="none"/><circle cx="73.1" cy="96.4" r="3.1" fill="${c}" stroke="none"/><path d="M65 82.6V24"/><rect x="58.8" y="31" width="12.4" height="3.6" rx="1" fill="${c}" stroke="none"/>${t(40,11)}${t(50,8.6)}${t(60,6.2)};};return <svg viewBox="0 0 130 120" fill="none" stroke="${c}" stroke-width="5.2" stroke-linecap="round" style="height:100%"><g transform="rotate(-33 65 26)">${key(-1)}</g><g transform="rotate(33 65 26)">${key(1)}</g>${key(1)}</svg>;}
-function logo(h){h=h||22;return <span class="logo" style="height:${h}px"><img src="${LOGO}" alt="UBS" style="height:${h}px;width:auto" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">${keysSVG("#000")}<b class="word" style="font-size:${(h*0.9).toFixed(1)}px">UBS</b></span></span>;}
+function keysSVG(c){const key=m=>{const t=(y,w)=>`<rect x="${m>0?65:65-w}" y="${y}" width="${w}" height="4.4" rx="1" fill="${c}" stroke="none"/>`;return `<circle cx="65" cy="93" r="10.6"/><circle cx="65" cy="80" r="3.1" fill="${c}" stroke="none"/><circle cx="56.9" cy="96.4" r="3.1" fill="${c}" stroke="none"/><circle cx="73.1" cy="96.4" r="3.1" fill="${c}" stroke="none"/><path d="M65 82.6V24"/><rect x="58.8" y="31" width="12.4" height="3.6" rx="1" fill="${c}" stroke="none"/>${t(40,11)}${t(50,8.6)}${t(60,6.2)}`;};return `<svg viewBox="0 0 130 120" fill="none" stroke="${c}" stroke-width="5.2" stroke-linecap="round" style="height:100%"><g transform="rotate(-33 65 26)">${key(-1)}</g><g transform="rotate(33 65 26)">${key(1)}</g>${key(1)}</svg>`;}
+function logo(h){h=h||22;return `<span class="logo" style="height:${h}px"><img src="${LOGO}" alt="UBS" style="height:${h}px;width:auto" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">${keysSVG("#000")}<b class="word" style="font-size:${(h*0.9).toFixed(1)}px">UBS</b></span></span>`;}
 
-const I=(p,s)=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s||1.5}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>;
+const I=(p,s)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s||1.5}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const IC={
 home:I('<path d="M3.6 10.6 12 3.6l8.4 7v9a1.4 1.4 0 0 1-1.4 1.4H5a1.4 1.4 0 0 1-1.4-1.4v-9Z"/><path d="M9.6 21v-5.6h4.8V21"/>'),
 assets:I('<path d="M12 3 4.5 6.4v5.3c0 4.3 3.2 7.6 7.5 8.6 4.3-1 7.5-4.3 7.5-8.6V6.4L12 3Z"/><path d="M12 8.5v5.2M12 16.4v.1"/>'),
@@ -253,15 +253,15 @@ sc.classList.toggle("hid",S.hidden);
 const nv=document.getElementById("nav");
 if(opt.tab===undefined){nv.classList.add("hide");nv.innerHTML="";}else{nv.classList.remove("hide");nv.innerHTML=navHTML(opt.tab);}
 document.getElementById("sheet").innerHTML="";if(opt.after)opt.after();}
-function navHTML(a){const it=[["Accueil",IC.home,"home"],["Fortune",IC.assets,"assets"],["Comptes",IC.accounts,"accounts"],["E-Trading",IC.trade,"etrading"],["Plus",IC.more,"more"]];return <div class="nav">${it.map(([l,i,f],k)=><button class="navitem ${k===a?'on':''}" onclick="${f}()"><span>${i}</span>${l}</button>).join("")}</div>;}
+function navHTML(a){const it=[["Accueil",IC.home,"home"],["Fortune",IC.assets,"assets"],["Comptes",IC.accounts,"accounts"],["E-Trading",IC.trade,"etrading"],["Plus",IC.more,"more"]];return `<div class="nav">${it.map(([l,i,f],k)=>`<button class="navitem ${k===a?'on':''}" onclick="${f}()"><span>${i}</span>${l}</button>`).join("")}</div>`;}
 function closeSheet(){document.getElementById("sheet").innerHTML="";}
-function head(){return <div class="top"><div class="tl"><button class="ibtn" onclick="more()">${IC.person}</button></div><div class="tr"><button class="ibtn" onclick="etrading()">${IC.bars}</button><button class="ibtn">${IC.help}</button><button class="ibtn" onclick="messages()">${IC.chat}</button></div></div>;}
-function sub(title,to,right){return <div class="top"><div class="tl"><button class="ibtn" onclick="${to}()">${IC.back}</button></div><div class="tr">${right||<button class="ibtn">${IC.help}</button><button class="ibtn grey">${IC.dots}</button>}</div></div><h1 class="title sm" style="padding-top:6px">${title}</h1>;}
-function chevSvg(){return <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 5 7 7-7 7"/></svg>;}
+function head(){return `<div class="top"><div class="tl"><button class="ibtn" onclick="more()">${IC.person}</button></div><div class="tr"><button class="ibtn" onclick="etrading()">${IC.bars}</button><button class="ibtn">${IC.help}</button><button class="ibtn" onclick="messages()">${IC.chat}</button></div></div>`;}
+function sub(title,to,right){return `<div class="top"><div class="tl"><button class="ibtn" onclick="${to}()">${IC.back}</button></div><div class="tr">${right||`<button class="ibtn">${IC.help}</button><button class="ibtn grey">${IC.dots}</button>`}</div></div><h1 class="title sm" style="padding-top:6px">${title}</h1>`;}
+function chevSvg(){return `<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 5 7 7-7 7"/></svg>`;}
 
 /* ÉCRANS DE DÉMARRAGE */
-function splash(){mount(<div class="splash">${logo(52)}<div class="mb">Mobile Banking</div></div>);setTimeout(loading,1400);}
-function loading(){mount(<div class="loadwrap">${logo(52)}<div class="ring"></div><div class="mb">Mobile Banking</div></div>);setTimeout(login,1500);}
+function splash(){mount(`<div class="splash">${logo(52)}<div class="mb">Mobile Banking</div></div>`);setTimeout(loading,1400);}
+function loading(){mount(`<div class="loadwrap">${logo(52)}<div class="ring"></div><div class="mb">Mobile Banking</div></div>`);setTimeout(login,1500);}
 
 function login(){S.pin="";
 mount(`<div class="login"><div>${logo(24)}</div><div class="lg-key">${IC.key}</div>
@@ -269,7 +269,7 @@ mount(`<div class="login"><div>${logo(24)}</div><div class="lg-key">${IC.key}</d
 <p class="lg-sub">Saisissez votre code PIN à 6 chiffres<br>pour vous connecter.</p>
 <div class="dots" id="dots">${"<i></i>".repeat(6)}</div>
 <div class="lg-help"><a onclick="alert('Lien de réinitialisation envoyé.')">Code PIN oublié ?</a></div>
-<div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(d=><button data-d="${d}"><span>${d}</span></button>).join("")}<button class="padmin blank"></button><button data-d="0"><span>0</span></button><button class="padmin" id="pdel"><span>${IC.del}</span></button></div>
+<div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}"><span>${d}</span></button>`).join("")}<button class="padmin blank"></button><button data-d="0"><span>0</span></button><button class="padmin" id="pdel"><span>${IC.del}</span></button></div>
 <button class="biobtn" id="pface">${IC.face} Connexion avec Face ID</button>
 <div class="lg-foot">${IC.lock} Connexion sécurisée · UBS Switzerland AG</div></div>`);
 document.getElementById("pad").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.d)return;if(S.pin.length<6)S.pin+=b.dataset.d;paint();if(S.pin.length===6)setTimeout(submit,180);};
@@ -278,7 +278,7 @@ document.getElementById("pface").onclick=()=>{S.pin="123456";paint();setTimeout(
 function paint(){document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("f",i<S.pin.length));}
 function submit(){const d=document.getElementById("dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");setTimeout(home,400);}}
 
-function spark(p,color){return <svg viewBox="0 0 96 34" class="spark" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${color}" stroke-width="1.4"/></svg>;}
+function spark(p,color){return `<svg viewBox="0 0 96 34" class="spark" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${color}" stroke-width="1.4"/></svg>`;}
 function pfCard(p){return `<div class="card" onclick="portfolio('${p.id}')" style="cursor:pointer"><div class="ch"><div class="ci">${IC.flag}</div><div class="g"><div class="ct">${p.t}</div></div><div class="cs">${p.dt}</div>${chevSvg()}</div>
 <div style="display:flex;align-items:flex-end;justify-content:space-between"><div><div class="big blur">CHF ${nf(p.bal)}</div><div class="sub2 pos">${pctv(p.perf)} CHF ${nf(p.gain)}</div></div>
 ${spark(p.sp,'#0f8a4a')}</div>
@@ -308,7 +308,7 @@ function togEye(){S.hidden=!S.hidden;home();}
 function editHome(){
 mount(`${sub("Modifier l'écran d'accueil","home")}<div class="wrap pb">
 <p class="cs" style="margin-bottom:12px">Affiché sur votre écran d'accueil</p>
-${["Total fortune nette","Portefeuilles","Comptes","Actions rapides"].map(t=><div class="kv"><span>${t}</span><span>Affiché ›</span></div>).join("")}
+${["Total fortune nette","Portefeuilles","Comptes","Actions rapides"].map(t=>`<div class="kv"><span>${t}</span><span>Affiché ›</span></div>`).join("")}
 <p class="cs" style="margin:16px 0 8px">Widgets disponibles</p>
 <div class="kv"><span>Positions</span><span>Ajouter ›</span></div>
 <div class="kv"><span>Transactions</span><span>Ajouter ›</span></div>
@@ -347,7 +347,7 @@ mount(`${sub(p.t,"assets")}
 <button class="btnline" style="margin-top:16px" onclick="alert('Plus de détails')">Plus de détails</button></div>`,{tab:1});}
 
 function positions(){
-mount(${sub("Positions","portfolio",<button class="ibtn">${IC.clock}</button><button class="ibtn grey">${IC.dots}</button>`)}
+mount(`${sub("Positions","portfolio",`<button class="ibtn">${IC.clock}</button><button class="ibtn grey">${IC.dots}</button>`)}
 <div class="chips"><button>Placement ${IC.down}</button><button>Catégorie ${IC.down}</button><button>Devise ${IC.down}</button></div>
 <div class="card"><div class="ch"><div class="ci">${IC.doc}</div><div class="g"><div class="ct">Total fortune nette du portefeuille</div></div>${chevSvg()}</div><div class="big">CHF ${nf(invTotal())}</div><div class="cs">À ce jour</div></div>
 <div class="label">Liquidités</div>
@@ -362,11 +362,11 @@ mount(${sub("Positions","portfolio",<button class="ibtn">${IC.clock}</button><bu
 <div><div class="ct pos">+46.5 %</div><div class="cs">P/L non réalisé</div></div>
 <div style="text-align:right"><div class="ct">CHF 319'600.00</div><div class="cs">Valeur de marché</div></div></div></div>
 <div class="foot">${IC.info}<span>L'icône signale les mouvements intrajournaliers</span></div><div class="pb"></div>`,{tab:1,after:()=>setTimeout(modal,700)});}
-function modal(){document.getElementById("sheet").innerHTML=<div class="modal" onclick="if(event.target.className==='modal')closeSheet()"><div class="mbox"><div class="mico">${IC.clock}</div><h3>Valeurs actualisées</h3><p>Les valeurs de vos positions sont désormais actualisées avec les données intrajournalières.</p><button class="got" onclick="closeSheet()">Compris</button><span class="learn" onclick="closeSheet()">En savoir plus</span></div></div>;}
+function modal(){document.getElementById("sheet").innerHTML=`<div class="modal" onclick="if(event.target.className==='modal')closeSheet()"><div class="mbox"><div class="mico">${IC.clock}</div><h3>Valeurs actualisées</h3><p>Les valeurs de vos positions sont désormais actualisées avec les données intrajournalières.</p><button class="got" onclick="closeSheet()">Compris</button><span class="learn" onclick="closeSheet()">En savoir plus</span></div></div>`;}
 
 function position(){const tabs=["Détails de la position","Données de marché","Transactions"];
-mount(${sub("Nestlé SA","positions",<button class="ibtn">${IC.clock}</button><button class="ibtn grey">${IC.dots}</button>`)}
-<div class="tabs">${tabs.map((t,i)=><button class="${S.ptab===i?'on':''}" onclick="S.ptab=${i};position()">${t}</button>).join("")}</div>
+mount(`${sub("Nestlé SA","positions",`<button class="ibtn">${IC.clock}</button><button class="ibtn grey">${IC.dots}</button>`)}
+<div class="tabs">${tabs.map((t,i)=>`<button class="${S.ptab===i?'on':''}" onclick="S.ptab=${i};position()">${t}</button>`).join("")}</div>
 <div class="wrap pb">
 ${S.ptab===0?`<div class="card" style="margin:0 0 12px"><div class="ch"><div class="g"><div class="ct">Nestlé SA</div><div class="cs">Actions nominatives Nestlé SA (NESN)</div></div>${chevSvg()}</div>
 <div class="kv" style="padding:10px 0;border-top:1px solid var(--line);margin-top:10px"><span>Unités</span><span>4'000</span></div>
@@ -374,15 +374,15 @@ ${S.ptab===0?`<div class="card" style="margin:0 0 12px"><div class="ch"><div cla
 <div class="kv" style="padding:10px 0"><span>Valeur de marché</span><span>CHF 319'600.00</span></div>
 <div class="kv" style="padding:10px 0"><span>P/L non réalisé</span><span class="pos">+46.5 %</span></div>
 <div class="kv" style="padding:10px 0;border-bottom:0"><span>ISIN</span><span>CH0038869001</span></div></div>`:""}
-${S.ptab===1?<div class="card" style="margin:0 0 12px"><div class="kv" style="padding:10px 0"><span>Achat</span><span>CHF 79.85</span></div><div class="kv" style="padding:10px 0"><span>Vente</span><span>CHF 79.95</span></div><div class="kv" style="padding:10px 0"><span>Fourchette du jour</span><span>CHF 79.20 - 80.30</span></div><div class="kv" style="padding:10px 0;border-bottom:0"><span>Volume</span><span>1'284'300</span></div></div>:""}
-${S.ptab===2?<div class="card" style="margin:0 0 12px">${S.tx.slice(0,3).map((t,i)=><div class="txrow" onclick="txd(${i})"><div class="txi">${IC.doc}</div><div class="g"><div class="txn">${t.n}</div><div class="txd">${t.d}</div></div><div class="txr">${t.v}<span class="b">${t.b}</span></div></div>).join("")}</div>:""}
+${S.ptab===1?`<div class="card" style="margin:0 0 12px"><div class="kv" style="padding:10px 0"><span>Achat</span><span>CHF 79.85</span></div><div class="kv" style="padding:10px 0"><span>Vente</span><span>CHF 79.95</span></div><div class="kv" style="padding:10px 0"><span>Fourchette du jour</span><span>CHF 79.20 - 80.30</span></div><div class="kv" style="padding:10px 0;border-bottom:0"><span>Volume</span><span>1'284'300</span></div></div>`:""}
+${S.ptab===2?`<div class="card" style="margin:0 0 12px">${S.tx.slice(0,3).map((t,i)=>`<div class="txrow" onclick="txd(${i})"><div class="txi">${IC.doc}</div><div class="g"><div class="txn">${t.n}</div><div class="txd">${t.d}</div></div><div class="txr">${t.v}<span class="b">${t.b}</span></div></div>`).join("")}</div>`:""}
 <div class="pill3" style="margin:0"><button onclick="alert('Acheter')"><span class="pc">${IC.plus}</span>Acheter</button><button onclick="alert('Vendre')"><span class="pc">${IC.arrow}</span>Vendre</button><button onclick="alert('Liste de suivi')"><span class="pc">${IC.star}</span>Suivre</button></div></div>`,{tab:1});}
 
 function accounts(){
 mount(`${head()}<h1 class="title">Comptes</h1>
 <div class="label" style="padding-top:0">Comptes</div>
 ${S.accounts.map(a=>`<div class="card" onclick="account('${a.id}')" style="cursor:pointer"><div class="ch"><div class="ci">${IC.coins}</div><div class="g"><div class="ct">${a.t}</div><div class="cs">${a.ib}</div></div>${chevSvg()}</div>
-<div class="big blur">${a.cur} ${fmt(a.bal)}</div>${a.cur!=="CHF"?<div class="sub2">CHF ${fmt(a.chf)}</div>:<div class="sub2">CHF</div>}</div>`).join("")}
+<div class="big blur">${a.cur} ${fmt(a.bal)}</div>${a.cur!=="CHF"?`<div class="sub2">CHF ${fmt(a.chf)}</div>`:`<div class="sub2">CHF</div>`}</div>`).join("")}
 <div class="pb"></div>`,{tab:2});}
 
 function account(id){const a=S.accounts.find(x=>x.id===id)||S.accounts[0];
@@ -393,11 +393,11 @@ mount(`${sub(a.t,"accounts")}
 <div class="big blur">${a.cur} ${fmt(a.bal)}</div>
 <div class="cs">CHF ${fmt(a.chf)}</div><div class="cs">${a.ib}</div></div>
 <div class="label">Aujourd'hui</div>
-<div class="card" id="txl">${S.tx.map((t,i)=><div class="txrow" onclick="txd(${i})"><div class="txi">${IC.doc}</div><div class="g"><div class="txn">${t.n}</div><div class="txd">${t.d}</div></div><div class="txr">${t.v}<span class="b">${t.b}</span></div></div>).join("")}</div>
+<div class="card" id="txl">${S.tx.map((t,i)=>`<div class="txrow" onclick="txd(${i})"><div class="txi">${IC.doc}</div><div class="g"><div class="txn">${t.n}</div><div class="txd">${t.d}</div></div><div class="txr">${t.v}<span class="b">${t.b}</span></div></div>`).join("")}</div>
 <div class="coord"><div class="rl">Titulaire</div><div class="coord-v">${S.name}</div><div class="rl" style="margin-top:10px">IBAN</div><div class="coord-v">${a.ib}</div><div class="rl" style="margin-top:10px">BIC / SWIFT</div><div class="coord-v">UBSWCHZH80A</div><button class="copy" onclick="navigator.clipboard&&navigator.clipboard.writeText('${a.ib.replace(/ /g,"")}');this.textContent='IBAN copié'">Copier l'IBAN</button></div>
 <div class="pb"></div>`,{tab:2});}
 function filt(q){const s=q.toLowerCase();const l=S.tx.map((t,i)=>[t,i]).filter(([t])=>t.n.toLowerCase().includes(s));
-document.getElementById("txl").innerHTML=l.length?l.map(([t,i])=><div class="txrow" onclick="txd(${i})"><div class="txi">${IC.doc}</div><div class="g"><div class="txn">${t.n}</div><div class="txd">${t.d}</div></div><div class="txr">${t.v}<span class="b">${t.b}</span></div></div>).join(""):<div class="cs" style="padding:12px 0">Aucun résultat</div>;}
+document.getElementById("txl").innerHTML=l.length?l.map(([t,i])=>`<div class="txrow" onclick="txd(${i})"><div class="txi">${IC.doc}</div><div class="g"><div class="txn">${t.n}</div><div class="txd">${t.d}</div></div><div class="txr">${t.v}<span class="b">${t.b}</span></div></div>`).join(""):`<div class="cs" style="padding:12px 0">Aucun résultat</div>`;}
 
 function txd(i){const t=S.tx[i];
 mount(`${sub("Détails de la transaction","accounts")}
@@ -415,7 +415,7 @@ function etrading(){
 mount(`${head()}<h1 class="title">E-Trading</h1>
 <div class="search">${IC.search}<input placeholder="Rechercher actions, ETF, obligations, fonds"></div>
 <div class="label" style="padding-top:0">Liste de suivi</div>
-<div class="card">${[["Nestlé SA","NESN","CHF 79.90","+0.42 %","pos"],["Roche Holding AG","ROG","CHF 268.50","+1.18 %","pos"],["UBS Group AG","UBSG","CHF 28.40","-0.64 %","neg"]].map(([n,s,p,c,k])=><div class="txrow" onclick="position()"><div class="txi">${IC.chart}</div><div class="g"><div class="txn">${n}</div><div class="txd">${s}</div></div><div class="txr">${p}<span class="b ${k}">${c}</span></div></div>).join("")}</div>
+<div class="card">${[["Nestlé SA","NESN","CHF 79.90","+0.42 %","pos"],["Roche Holding AG","ROG","CHF 268.50","+1.18 %","pos"],["UBS Group AG","UBSG","CHF 28.40","-0.64 %","neg"]].map(([n,s,p,c,k])=>`<div class="txrow" onclick="position()"><div class="txi">${IC.chart}</div><div class="g"><div class="txn">${n}</div><div class="txd">${s}</div></div><div class="txr">${p}<span class="b ${k}">${c}</span></div></div>`).join("")}</div>
 <div class="label">Marchés</div>
 <div class="card"><div class="kv"><span>SMI</span><span class="pos">+0.38 %</span></div><div class="kv"><span>DAX</span><span class="neg">-0.12 %</span></div><div class="kv"><span>S&amp;P 500</span><span class="pos">+0.54 %</span></div><div class="kv" style="border-bottom:0"><span>EUR/CHF</span><span class="neg">-0.09 %</span></div></div>
 <div class="pb"></div>`,{tab:3});}
@@ -423,11 +423,11 @@ mount(`${head()}<h1 class="title">E-Trading</h1>
 function more(){
 mount(`${head()}<h1 class="title">Plus</h1>
 <div class="card"><div class="ch"><div class="ci">${IC.person}</div><div class="g"><div class="ct">${S.name}</div><div class="cs">Private Banking · depuis 2014</div></div>${chevSvg()}</div></div>
-<div class="card">${["Messages","Documents","Sécurité et accès","Paramètres","Assistance 24/7"].map(t=><div class="kv"><span>${t}</span><span>›</span></div>).join("")}</div>
+<div class="card">${["Messages","Documents","Sécurité et accès","Paramètres","Assistance 24/7"].map(t=>`<div class="kv"><span>${t}</span><span>›</span></div>`).join("")}</div>
 <div class="card"><div class="kv"><span>Notifications</span><span>Activées</span></div><div class="kv"><span>Connexion biométrique</span><span>Activée</span></div></div>
 <div class="wrap pb"><button class="btnline" onclick="logout()">Se déconnecter</button><div class="ver">UBS Mobile Banking · 9.42.0 · Suisse</div></div>`,{tab:4});}
-function messages(){mount(${sub("Messages","more")}<div class="wrap pb">${[["Nouveau document disponible","Relevé de novembre 2026 · Aujourd'hui"],["Paiement comptabilisé","Migrol Zürich Altstetten · CHF 84.30"],["Nouvelle règle 3-D Secure","Activez la confirmation dans l'app · 18 déc."]].map(([t,s])=><div class="card" style="margin:0 0 10px"><div class="ch"><div class="ci">${IC.msg}</div><div class="g"><div class="ct">${t}</div><div class="cs">${s}</div></div></div></div>).join("")}</div>,{tab:4});}
-function logout(){mount(<div class="bye"><div class="spin"></div><p>Déconnexion…</p></div>);setTimeout(login,700);}
+function messages(){mount(`${sub("Messages","more")}<div class="wrap pb">${[["Nouveau document disponible","Relevé de novembre 2026 · Aujourd'hui"],["Paiement comptabilisé","Migrol Zürich Altstetten · CHF 84.30"],["Nouvelle règle 3-D Secure","Activez la confirmation dans l'app · 18 déc."]].map(([t,s])=>`<div class="card" style="margin:0 0 10px"><div class="ch"><div class="ci">${IC.msg}</div><div class="g"><div class="ct">${t}</div><div class="cs">${s}</div></div></div></div>`).join("")}</div>`,{tab:4});}
+function logout(){mount(`<div class="bye"><div class="spin"></div><p>Déconnexion…</p></div>`);setTimeout(login,700);}
 
 /* VIREMENT */
 const IBLEN={CH:21,LI:21,FR:27,DE:22,IT:27,AT:20,BE:16,NL:18,LU:20,ES:24,GB:22,PT:25,IE:22,DK:18,SE:24,NO:15,FI:18,PL:28};
@@ -440,7 +440,7 @@ const today=()=>new Date().toLocaleDateString("fr-CH",{day:"2-digit",month:"2-di
 function transferStart(){S.draft={name:"",iban:"",amount:"",ref:""};form();}
 function form(){const d=S.draft;
 mount(`${sub("Virement","accounts")}
-<div class="chips">${BEN.map((b,i)=><button onclick="pick(${i})">${b.n}</button>).join("")}</div>
+<div class="chips">${BEN.map((b,i)=>`<button onclick="pick(${i})">${b.n}</button>`).join("")}</div>
 <div class="wrap"><div class="field" id="fN"><label>Bénéficiaire</label><input id="inN" placeholder="Nom ou raison sociale" value="${d.name}"><div class="err" id="eN">Indiquez un nom</div></div>
 <div class="field" id="fI"><label>IBAN</label><input id="inI" placeholder="CH00 0000 0000 0000 0000 0" value="${d.iban}" spellcheck="false"><div class="err" id="eI">IBAN invalide</div></div>
 <div class="field"><label>Montant</label><div class="amtin"><span>CHF</span><input id="inA" placeholder="0.00" inputmode="decimal" value="${d.amount}"></div><div class="err" id="eA">Montant supérieur au solde disponible</div></div>
@@ -465,7 +465,7 @@ function fillAll(){S.draft.amount=fmt(S.accounts[0].bal).replace(/'/g,"");form()
 
 function confirmStep(){const d=S.draft;
 mount(`${sub("Contrôle","form")}
-<div class="wrap"><div class="recap"><div class="rl">Montant</div><div class="rv big">CHF ${fmt(pAmt(d.amount))}</div><div class="rl">Bénéficiaire</div><div class="rv">${d.name}</div><div class="rl">IBAN</div><div class="rv">${fIban(d.iban)}</div>${d.ref?<div class="rl">Communication</div><div class="rv">${d.ref}</div>:""}<div class="rl">Compte débité</div><div class="rv">Compte privé · ${S.accounts[0].ib}</div><div class="rl">Date d'exécution</div><div class="rv">Aujourd'hui, ${today()}</div></div>
+<div class="wrap"><div class="recap"><div class="rl">Montant</div><div class="rv big">CHF ${fmt(pAmt(d.amount))}</div><div class="rl">Bénéficiaire</div><div class="rv">${d.name}</div><div class="rl">IBAN</div><div class="rv">${fIban(d.iban)}</div>${d.ref?`<div class="rl">Communication</div><div class="rv">${d.ref}</div>`:""}<div class="rl">Compte débité</div><div class="rv">Compte privé · ${S.accounts[0].ib}</div><div class="rl">Date d'exécution</div><div class="rv">Aujourd'hui, ${today()}</div></div>
 <div class="cs" style="display:flex;gap:7px;align-items:center;margin-top:14px">${IC.lock} Sécurisé par UBS</div>
 <button class="btnred" id="cf" style="margin:14px 0 18px">Confirmer avec Face ID</button></div>`,{tab:2});
 document.getElementById("cf").onclick=()=>{const b=document.getElementById("cf");b.disabled=true;b.textContent="Vérification…";setTimeout(execute,800);};}
